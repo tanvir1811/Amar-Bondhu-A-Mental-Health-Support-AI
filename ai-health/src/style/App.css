@@ -1,0 +1,55 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+  --sage: #4a7c59;
+  --sage-light: #6aad7d;
+  --sage-pale: #c8e6c9;
+  --sage-faint: #e8f5e9;
+
+  --cream: #faf7f2;
+  --warm-white: #fffef9;
+
+  --text-dark: #1a2e1a;
+  --text-mid: #3d5c3d;
+  --text-soft: #6b8f6b;
+  --text-muted: #94b094;
+
+  --border: #d4e8d4;
+
+  --user-bubble: #2d5a3d;
+  --user-text: #ffffff;
+
+  --bot-bubble: #ffffff;
+  --bot-border: #d0e8d0;
+
+  --shadow-sm: 0 1px 4px rgba(74, 124, 89, 0.08);
+  --shadow-md: 0 4px 16px rgba(74, 124, 89, 0.12);
+  --shadow-lg: 0 8px 32px rgba(74, 124, 89, 0.16);
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+.disclaimer{
+
+  text-align: center;
+}

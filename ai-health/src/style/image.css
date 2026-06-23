@@ -1,0 +1,269 @@
+/* ───────────────── IMAGE ANALYZER COMPONENT ───────────────── */
+
+.image-container {
+  background: var(--warm-white);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: fade-in-up 0.3s ease;
+}
+
+.image-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    to right,
+    var(--sage-faint),
+    var(--warm-white)
+  );
+}
+
+.image-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.image-header p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ───────────────── UPLOAD ZONE ───────────────── */
+
+.upload-zone {
+  margin: 24px;
+  padding: 42px 24px;
+  border-radius: 18px;
+  border: 2px dashed var(--sage-pale);
+  background: var(--sage-faint);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.upload-zone:hover {
+  border-color: var(--sage);
+  background: rgba(74, 124, 89, 0.06);
+  transform: translateY(-2px);
+}
+
+.upload-icon {
+  font-size: 42px;
+  margin-bottom: 14px;
+}
+
+.upload-zone h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+}
+
+.upload-zone p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ───────────────── PREVIEW SECTION ───────────────── */
+
+.preview-area {
+  margin: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.preview-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.preview-card img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+  background: #f5f5f5;
+}
+
+/* ───────────────── ACTION BUTTONS ───────────────── */
+
+.preview-actions {
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  background: var(--sage-faint);
+  border-top: 1px solid var(--border);
+}
+
+.btn-analyze {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  background: var(--sage);
+  color: white;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(74, 124, 89, 0.3);
+}
+
+.btn-analyze:hover:not(:disabled) {
+  background: var(--sage-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 124, 89, 0.4);
+}
+
+.btn-analyze:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-clear {
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: white;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-clear:hover {
+  border-color: #e57373;
+  color: #e57373;
+}
+
+/* ───────────────── ANALYSIS RESULT ───────────────── */
+
+.analysis-card {
+  background: linear-gradient(
+    135deg,
+    var(--sage-faint),
+    var(--warm-white)
+  );
+  border: 1px solid var(--sage-pale);
+  border-radius: 16px;
+  padding: 18px 20px;
+  animation: fade-in-up 0.35s ease;
+}
+
+.analysis-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sage);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.analysis-text {
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+/* ───────────────── LOADING SPINNER ───────────────── */
+
+.analyzing-spinner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--sage-faint);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--sage-pale);
+  border-top-color: var(--sage);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.analyzing-spinner span {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ───────────────── COMMON UTILITIES ───────────────── */
+
+.hidden {
+  display: none;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ───────────────── RESPONSIVE ───────────────── */
+
+@media (max-width: 600px) {
+  .image-header {
+    padding: 18px 16px;
+  }
+
+  .upload-zone {
+    margin: 16px;
+    padding: 32px 18px;
+  }
+
+  .preview-area {
+    margin: 0 16px 16px;
+  }
+
+  .preview-actions {
+    flex-direction: column;
+  }
+
+  .btn-analyze,
+  .btn-clear {
+    width: 100%;
+  }
+
+  .preview-card img {
+    max-height: 260px;
+  }
+
+  .analysis-card {
+    padding: 16px;
+  }
+
+  .analysis-text {
+    font-size: 0.9rem;
+  }
+}
